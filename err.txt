@@ -1,0 +1,1 @@
+SQLSTATE[HY000]: General error: 1553 Cannot drop index 'attendances_student_id_date_unique': needed in a foreign key constraint (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: smp, SQL: alter table `attendances` drop index `attendances_student_id_date_unique`)

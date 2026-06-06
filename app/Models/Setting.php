@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Setting extends Model
+{
+    protected $fillable = ['key', 'value', 'group', 'type'];
+
+    public static function getValue(string $key, $default = null)
+    {
+        return static::where('key', $key)->value('value') ?? $default;
+    }
+
+    public static function setValue(string $key, $value, string $group = 'general', string $type = 'text'): self
+    {
+        return static::updateOrCreate(['key' => $key], [
+            'value' => $value,
+            'group' => $group,
+            'type' => $type,
+        ]);
+    }
+
+    public static function getGroup(string $group): array
+    {
+        return static::where('group', $group)->pluck('value', 'key')->toArray();
+    }
+}
